@@ -184,7 +184,10 @@ function renderWork(content) {
         <div class="project-top">${icon(p.icon, 'project-icon')}<p class="kicker">${esc(p.kicker)}</p></div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
-        <ul>${p.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+        <details class="project-more" open>
+          <summary><span class="when-closed">More detail</span><span class="when-open">Less detail</span></summary>
+          <ul>${p.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+        </details>
         <p class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
       </article>`,
         )

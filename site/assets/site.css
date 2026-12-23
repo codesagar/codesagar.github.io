@@ -221,6 +221,7 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .project ul { display: grid; gap: 10px; }
 .project li { position: relative; padding-left: 20px; font-size: 15.5px; color: var(--on-dark-muted); }
 .project li::before { content: ''; position: absolute; left: 2px; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--sand); }
+.project-more > summary { display: none; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
 .tags span { font-size: 13px; font-weight: 600; letter-spacing: .02em; padding: 5px 11px; border-radius: 999px; border: 1px solid rgb(245 241 231 / 0.25); color: var(--on-dark-muted); }
 
@@ -251,6 +252,21 @@ section { padding-block: clamp(64px, 9vw, 112px); }
   .flow li, .flow li:nth-child(2), .flow li:last-child { border-left: 1px solid rgb(245 241 231 / 0.18) !important; border-radius: 0 !important; border-top: 0; }
   .flow li:first-child { border-top: 1px solid rgb(245 241 231 / 0.18); border-radius: var(--radius) var(--radius) 0 0 !important; }
   .flow li:last-child { border-radius: 0 0 var(--radius) var(--radius) !important; }
+  .project { gap: 12px; }
+  .project-more > summary {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: -6px 0;
+    list-style: none; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--sand);
+  }
+  .project-more > summary::-webkit-details-marker { display: none; }
+  .project-more > summary::after {
+    content: ''; width: 7px; height: 7px; margin-top: -4px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+  }
+  .project-more[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .project-more[open] > summary { margin-bottom: 8px; }
+  .project-more:not([open]) .when-open, .project-more[open] .when-closed { display: none; }
+  .js .project-more:not([open]) + .tags { display: none; }
+  .project-more[open] + .tags { margin-top: 4px; }
 }
 
 /* Research */

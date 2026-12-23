@@ -4,6 +4,25 @@
   const button = document.querySelector('.menu-button');
   const nav = document.getElementById('site-nav');
 
+  // Project details: collapsed on phones, always open on wider screens
+  const phone = window.matchMedia('(max-width: 560px)');
+  const details = [...document.querySelectorAll('.project-more')];
+  const syncDetails = () => details.forEach(d => { d.open = !phone.matches; });
+  syncDetails();
+  phone.addEventListener('change', syncDetails);
+  const openProject = hash => {
+    const target = hash && hash.startsWith('#project-') ? document.getElementById(hash.slice(1)) : null;
+    const more = target?.querySelector('.project-more');
+    if (more) more.open = true;
+  };
+  openProject(location.hash);
+  window.addEventListener('hashchange', () => openProject(location.hash));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#project-"]');
+    if (link) openProject(link.getAttribute('href'));
+  });
+  window.addEventListener('beforeprint', () => details.forEach(d => { d.open = true; }));
+
   // Mobile menu
   const setMenu = open => {
     if (!button || !nav) return;
