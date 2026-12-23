@@ -1,0 +1,224 @@
+{
+  "analytics-vidhya": {
+    "width": 707,
+    "height": 1112,
+    "widths": [
+      480,
+      707
+    ],
+    "fallback": 707
+  },
+  "barkour-preview": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "chronicles-preview": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "cissp-preview": {
+    "width": 1211,
+    "height": 757,
+    "widths": [
+      480,
+      960,
+      1211
+    ],
+    "fallback": 960
+  },
+  "gdg-devfest": {
+    "width": 1159,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1159
+    ],
+    "fallback": 960
+  },
+  "ieee-speaking": {
+    "width": 862,
+    "height": 1200,
+    "widths": [
+      480,
+      862
+    ],
+    "fallback": 862
+  },
+  "keynote-main": {
+    "width": 1800,
+    "height": 1153,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "lascon-sniffer-dog": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "neet-buddy-buddy": {
+    "width": 920,
+    "height": 920,
+    "widths": [
+      480,
+      920
+    ],
+    "fallback": 920
+  },
+  "neet-buddy-neet": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      480,
+      800
+    ],
+    "fallback": 800
+  },
+  "portrait": {
+    "width": 952,
+    "height": 952,
+    "widths": [
+      480,
+      952
+    ],
+    "fallback": 952
+  },
+  "silent-failures-preview": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "fallback": 960
+  },
+  "spark-speakers": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "speaking": {
+    "width": 910,
+    "height": 864,
+    "widths": [
+      480,
+      910
+    ],
+    "fallback": 910
+  },
+  "sports-5k": {
+    "width": 675,
+    "height": 1200,
+    "widths": [
+      480,
+      675
+    ],
+    "fallback": 675
+  },
+  "sports-fundraiser": {
+    "width": 1500,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "sports-rowing": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "sports-soccer-match": {
+    "width": 770,
+    "height": 1200,
+    "widths": [
+      480,
+      770
+    ],
+    "fallback": 770
+  },
+  "sports-soccer": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "student-group": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      480,
+      960,
+      1024
+    ],
+    "fallback": 960
+  },
+  "students": {
+    "width": 1600,
+    "height": 820,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "teaching": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  },
+  "workstation": {
+    "width": 1800,
+    "height": 1013,
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "fallback": 960
+  }
+}

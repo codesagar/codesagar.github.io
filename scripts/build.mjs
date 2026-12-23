@@ -1,19 +1,62 @@
-import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+// Builds the site into dist/: renders the pages from site/content.mjs, copies site/assets,
+// and checks that every local asset the pages refer to exists.
+import { cp, mkdir, readFile, writeFile, rm, readdir, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { renderHome, renderNotFound, renderRedirect, renderSitemap, renderRobots } from './render.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
-const requested = process.argv[2] || process.env.WEBSITE_DESIGN || 'fieldguide';
-if (requested !== 'fieldguide') throw new Error('Field Guide is the selected design. Build without a design argument.');
-const html = await readFile(path.join(root, 'site/fieldguide.html'), 'utf8');
-// dist is generated output; previous design rounds remain in the source and archives.
-await rm(out, { recursive: true, force: true });
-await mkdir(path.join(out, 'assets'), { recursive: true });
-for (const asset of ["fieldguide.css", "fieldguide.js", "fieldguide-content.js", "carousel.js", "favicon.svg", "speaking.jpg", "workstation.jpg", "teaching.jpg", "portrait.jpg", "keynote-main.jpg", "spark-speakers.jpg", "students.jpg", "student-group.jpg", "gdg-devfest.jpg", "analytics-vidhya.jpg", "ieee-speaking.jpg", "sports-soccer.jpg", "sports-rowing.jpg", "sports-5k.jpg", "sports-soccer-match.jpg", "sports-fundraiser.jpg", "papers/watchtower.pdf", "neet-buddy-neet.jpg", "neet-buddy-buddy.jpg", "barkour-preview.jpg", "chronicles-preview.jpg"]) {
-  await mkdir(path.dirname(path.join(out, 'assets', asset)), { recursive: true });
-  await cp(path.join(root, 'site/assets', asset), path.join(out, 'assets', asset));
+const assets = path.join(root, 'site/assets');
+
+const content = (await import(pathToFileURL(path.join(root, 'site/content.mjs')).href)).default;
+const images = JSON.parse(await readFile(path.join(root, 'site/images.json'), 'utf8'));
+
+const hash = async file => createHash('sha256').update(await readFile(path.join(assets, file))).digest('hex').slice(0, 10);
+const versions = { css: await hash('site.css'), js: await hash('site.js') };
+
+const { html: home, usedImages } = renderHome(content, images, versions);
+const pages = {
+  'index.html': home,
+  '404.html': renderNotFound(content, versions),
+  'fieldguide.html': renderRedirect(content),
+  'sitemap.xml': renderSitemap(content),
+  'robots.txt': renderRobots(content),
+  '.nojekyll': '',
+};
+
+// Every assets/ path in the pages must exist.
+const missing = [];
+for (const [name, text] of Object.entries(pages)) {
+  const refs = text.matchAll(/(?:https:\/\/codesagar\.github\.io\/)?(assets\/[^"'\s?,)]+)/g);
+  for (const [, ref] of refs) {
+    try {
+      await stat(path.join(root, 'site', ref));
+    } catch {
+      missing.push(`${name}: ${ref}`);
+    }
+  }
 }
-await writeFile(path.join(out, 'index.html'), html);
-await writeFile(path.join(out, 'fieldguide.html'), html);
-await writeFile(path.join(out, '.nojekyll'), '');
-console.log(`Built Field Guide. Output: ${out}`);
+if (missing.length) throw new Error(`Missing assets:\n${[...new Set(missing)].join('\n')}`);
+
+const unused = Object.keys(images).filter(name => !usedImages.has(name));
+if (unused.length) console.warn(`Images in site/images.json not used on the page: ${unused.join(', ')}`);
+
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+await cp(assets, path.join(out, 'assets'), {
+  recursive: true,
+  filter: source => !path.basename(source).startsWith('.'),
+});
+for (const [name, text] of Object.entries(pages)) await writeFile(path.join(out, name), text);
+
+const size = async dir => {
+  let total = 0;
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    total += entry.isDirectory() ? await size(full) : (await stat(full)).size;
+  }
+  return total;
+};
+console.log(`Built ${Object.keys(pages).length} files and assets into dist/ (${(await size(out) / 1048576).toFixed(1)} MB).`);
