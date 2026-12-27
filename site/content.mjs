@@ -1,5 +1,6 @@
-// Everything the page says lives here. scripts/render.mjs turns it into HTML at build time.
+// Everything the page says lives here. scripts/home.mjs turns it into the home page at build time.
 // Images are referred to by name (a file in media/, without extension); see scripts/optimize-images.py.
+// "figure" names a drawing in site/assets/js/figures.js, and "frame" one in site/assets/js/shared.js.
 
 export default {
   site: {
@@ -16,390 +17,533 @@ export default {
     resume: 'assets/sagar-patel-resume.pdf',
     portrait: 'portrait',
     updated: 'December 2026',
-    updatedISO: '2026-12-23',
+    updatedISO: '2026-12-27',
   },
-
   nav: [
-    { label: 'Work', href: '#work' },
-    { label: 'Research', href: '#research' },
-    { label: 'Speaking', href: '#speaking' },
+    { label: 'Professional Projects', href: '#professional' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'About', href: '#about' },
+    { label: 'Speaking', href: '#speaking' },
+    { label: 'Personal Projects', href: '#projects' },
+    { label: 'Beyond Work', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
-
+  map: [
+    { id: 'work', label: 'AI Security' },
+    { id: 'research', label: 'Applied AI\u00a0&\u00a0ML' },
+    { id: 'experience', label: 'Experience & Learning' },
+    { id: 'speaking', label: 'Speaking & Teaching' },
+    { id: 'projects', label: 'Personal Projects' },
+    { id: 'about', label: 'Beyond Work' },
+  ],
   hero: {
-    eyebrow: 'Staff Machine Learning Scientist · Visa',
-    headline: ['Keeping AI agents', 'secure, contained,', 'and honest.'],
-    standfirst:
-      'I’m Sagar Patel. At Visa I work on the security of generative AI: shielding AI applications from prompt injection and data leaks, building sandboxes where autonomous agents can reach only what they’re allowed to, and testing whether an agent really did the job it reports.',
-    aside:
-      'I also teach, speak, publish research, and build stories and games starring my two dogs.',
+    headline: 'Staff Machine Learning Scientist at\u00a0Visa',
+    statement: 'I keep AI agents secure, contained, and honest.',
+    years: {
+      total: 10,
+      label: ['10+ years', 'in applied ML and AI'],
+      recent: 4,
+      recentLabel: ['The last 4', 'in cybersecurity'],
+    },
+    text: 'AI that can be tricked can’t be trusted. At Visa, I helped architect GenAI Guard, the gateway that protects the company’s generative AI from prompt injection and data leaks. I also build the boundaries that keep autonomous agents to what they’re allowed to reach.',
     photoAlt: 'Portrait of Sagar Patel',
-    stats: [
-      { value: '10+ years', label: 'building machine-learning systems' },
-      { value: '500+ hours', label: 'of hands-on ML teaching' },
-      { value: '5th of 2,000+', label: 'teams at Visa’s 2024 GenAI Hackathon' },
-      { value: '20,000+', label: 'employees on the GenAI platform whose RAG backend I built' },
+    scrollCue: 'Pick a section, or scroll',
+  },
+  certifications: {
+    title: 'Certifications',
+    items: [
+      {
+        id: 'aws-solutions-architect',
+        color: '#ffb454',
+        title: 'AWS Certified Solutions Architect – Associate',
+        url: 'https://www.credly.com/badges/fac58fe8-058b-470a-a1ea-0ee25d7ad8cb/public_url',
+      },
+      {
+        id: 'nvidia-agentic-ai',
+        color: '#a5dd5b',
+        title: 'NVIDIA Certified Professional: Agentic AI',
+        url: 'https://www.credly.com/badges/1421e3ad-9d7e-4712-a382-e59700174a5c/public_url',
+      },
+      {
+        id: 'nvidia-ai-infrastructure',
+        color: '#a5dd5b',
+        title: 'NVIDIA Certified Professional: AI Infrastructure',
+        url: 'https://www.credly.com/badges/ebfb8fab-7bc5-48b0-97c7-847a45aaa2e2/public_url',
+      },
+      {
+        id: 'nvidia-genai-llms',
+        color: '#a5dd5b',
+        title: 'NVIDIA Certified Professional: Generative AI LLMs',
+        url: 'https://www.credly.com/badges/958be33d-44d8-4e5c-be7a-d01cfeb0a2cf/public_url',
+      },
+      {
+        id: 'nvidia-accelerated-data-science',
+        color: '#a5dd5b',
+        title: 'NVIDIA Certified Professional: Accelerated Data Science',
+        url: 'https://www.credly.com/badges/2bd4bda5-83b7-4224-82b4-bdb3ca00f0a3/public_url',
+      },
     ],
   },
-
-  featuredAt: {
-    label: 'Speaker and author at',
-    names: [
-      'LASCON 2026',
-      'IEEE Security & Privacy Workshops',
-      'IEEE ICDM Workshops',
-      'Spark by Go Studio',
-      'Analytics Vidhya',
-      'GDG DevFest',
-      'IEEE DA-IICT',
+  professional: {
+    title: 'Professional Projects',
+    groups: [
+      {
+        id: 'work',
+        name: 'AI Security',
+        projects: [
+          {
+            id: 'project-guard',
+            label: 'GenAI Guard',
+            kicker: 'Visa, production service',
+            title: 'GenAI Guard',
+            summary:
+              'A security gateway that protects Visa’s generative AI workloads from prompt injection, jailbreaks, and data exfiltration. I helped architect it and carry it from research-inspired prototypes to production-ready services.',
+            points: [
+              'Finds confidential content, card numbers, personal data, and leaked secrets, with zero-shot detection (BART-MNLI), Microsoft Presidio, and custom rules.',
+              'Built for a payment-card environment with PCI requirements, while keeping false positives and disruption to legitimate work low.',
+              'Its data-pseudonymization service placed 5th of 2,000+ teams in Visa’s 2024 GenAI Hackathon.',
+            ],
+            figure: 'gate',
+          },
+          {
+            id: 'project-detection',
+            label: 'Jailbreak detection',
+            kicker: 'Visa, detection model',
+            title: 'Reasoning-based jailbreak detection',
+            summary:
+              'In early 2024, ahead of the industry’s shift to reasoning models, I fine-tuned Mistral 7B on synthetic reasoning data so it explains why a prompt is an attack instead of just flagging it. It beat the baseline F1 score by about 15%.',
+            points: [
+              'Synthetic attacks generated with uncensored models to harden defensive classifiers.',
+              'Since then: evaluating and adapting open-source detectors for threat coverage, false positives, and fit with existing safeguards.',
+            ],
+            figure: 'reason',
+          },
+          {
+            id: 'project-containment',
+            label: 'Agent containment',
+            kicker: 'Visa, agent security',
+            title: 'Containment for red-team agents',
+            summary:
+              'A policy-enforced environment where autonomous AI agents emulate real adversaries against approved enterprise targets, and nothing else.',
+            points: [
+              'Strict target scoping, mediated network access, tool controls, and a full audit trail.',
+              'Defense in depth for agents built on frontier cyber models: deterministic containment underneath behavioral guardrails that codify allowed actions and escalation boundaries. The key controls sit outside the agent’s authority.',
+            ],
+            figure: 'teams',
+          },
+          {
+            id: 'project-evaluation',
+            label: 'Agent benchmarks',
+            kicker: 'Visa, agent evaluation',
+            title: 'Trustworthy benchmarks for vulnerability-hunting agents',
+            summary:
+              'A secure evaluation platform for Visa’s vulnerability-hunting AI agents on the CyberGym benchmark, so scores reflect real capability rather than shortcuts.',
+            points: [
+              'Isolated execution, controlled resource access, egress mediation, and audit-grade telemetry.',
+              'Checks that each task was genuinely completed and that no unauthorized shortcut produced the result.',
+            ],
+            figure: 'maze',
+          },
+          {
+            id: 'mcp',
+            label: 'MCP vulnerabilities',
+            kicker: 'Peer-reviewed paper, 2026',
+            title: 'Tracing MCP security vulnerabilities',
+            summary:
+              'A dataset of security vulnerabilities in the Model Context Protocol, the standard that connects AI agents to outside tools and data, and what it shows.',
+            points: ['Co-author. Published in the IEEE Security and Privacy Workshops.'],
+            links: [{ label: 'Read the paper', url: 'https://doi.org/10.1109/SPW72489.2026.00047' }],
+            figure: 'mcp',
+          },
+          {
+            id: 'watchtower',
+            label: 'LLM WatchTower',
+            kicker: 'Open models and data, 2024',
+            title: 'LLM WatchTower',
+            summary:
+              'Safeguarding chat interfaces from malicious intent. It began as a Stanford Online graduate course project, and the models and datasets are free to use.',
+            points: [
+              'Models for jailbreak and prompt-injection detection, in classification and reasoning variants, plus the malicious-llm-prompts datasets.',
+            ],
+            links: [
+              { label: 'Read the report', url: 'assets/papers/watchtower.pdf' },
+              { label: 'Browse on Hugging Face', url: 'https://huggingface.co/codesagar' },
+            ],
+            figure: 'tower',
+          },
+        ],
+      },
+      {
+        id: 'research',
+        name: 'Applied AI\u00a0&\u00a0ML',
+        projects: [
+          {
+            id: 'study',
+            label: 'Silent Failures',
+            kicker: 'Independent study, October 2026',
+            title: 'What do AI agents do when their tools break?',
+            summary:
+              'Real agents rarely get perfect tools. I injected controlled tool faults into a standard agent benchmark (AgentDojo) and measured four behaviors separately: whether the task got done, what the agent told the user, how long it kept trying, and how consistent it was.',
+            points: [
+              'Agents sometimes claimed success on tasks they had not completed, even when no faults were injected.',
+              'With every tool call at a 50% chance of timing out, the share of tasks passed ranged from 46.6% to 88.4% across five model configurations.',
+            ],
+            links: [
+              { label: 'Explore the study', url: 'https://codesagar.github.io/silent-failures/' },
+              { label: 'Code and data on GitHub', url: 'https://github.com/codesagar/silent-failures' },
+            ],
+            figure: 'fault',
+            caption:
+              '19,380 recorded runs, by the share of tool calls that timed out. <i>Failed</i> runs stack from the top.',
+          },
+          {
+            id: 'project-systems',
+            label: 'GPUs and inference',
+            kicker: 'Visa, AI infrastructure',
+            title: 'A GPU fleet for large language models',
+            summary:
+              'I plan and operate my team’s GPU fleet, 16 H200 and 20 L40S GPUs, for both research and production workloads.',
+            points: [
+              'Hands-on with AI inference, above all for large language models.',
+              'Prompt and cache design, improved across several GenAI projects.',
+              'NVIDIA Certified Professional in AI Infrastructure and in Generative AI LLMs.',
+            ],
+            figure: 'serve',
+          },
+          {
+            id: 'project-rag',
+            label: 'Enterprise retrieval',
+            kicker: 'Visa, GenAI platform',
+            title: 'Answers from enterprise knowledge',
+            summary:
+              'I built the retrieval-augmented generation (RAG) backend for SecureChatGPT, Visa’s on-premises generative AI platform, connecting it to enterprise knowledge.',
+            points: [
+              'The platform serves 20,000+ employees.',
+              'Earlier: HireGPT, a RAG-powered hiring assistant that won Visa’s Azure OpenAI Hackathon in 2023.',
+            ],
+            figure: 'retrieve',
+          },
+          {
+            id: 'anomalies',
+            label: 'Network anomalies',
+            kicker: 'Visa internship, summer 2022',
+            title: 'Attacks hidden in network traffic',
+            summary:
+              'Time-series anomaly detection for network attacks, pattern mining to uncover account-takeover campaigns, and a cyber-investigation dashboard.',
+            points: [],
+            figure: 'spike',
+          },
+          {
+            id: 'flares',
+            label: 'Solar flares',
+            kicker: 'Georgia State, Data Mining Lab',
+            title: 'Forecasting solar flares',
+            summary:
+              'A Python ETL library for multi-terabyte NASA solar imagery, 24 feature-selection methods compared for flare forecasting, and ConvLSTM and U-Net models.',
+            points: ['Peer-reviewed paper in the IEEE ICDM Workshops, 2021. Co-author.'],
+            links: [{ label: 'Read on arXiv', url: 'https://arxiv.org/abs/2109.14770' }],
+            figure: 'sun',
+          },
+          {
+            id: 'patients',
+            label: 'Patient insights',
+            kicker: 'Novartis, 2020–2021',
+            title: 'What patients say, at scale',
+            summary:
+              'A text-analytics platform for patient insights, drawing on patient experiences from 50+ public health forums.',
+            points: ['It replaced $250K a year in SaaS costs.'],
+            figure: 'voices',
+          },
+        ],
+      },
     ],
   },
-
-  work: {
-    title: 'AI security at Visa',
-    intro:
-      'I’m part of Visa’s Cyber Analytics & GenAI Innovation team. My work follows an AI security control the whole way: from research idea, to prototype, to a service that production systems rely on.',
-    flowTitle: 'Where my work sits in the life of an AI request',
-    flow: [
-      { step: 'Input', text: 'Prompts and documents are screened for injection, jailbreaks, and sensitive data.', projects: ['guard', 'detection'] },
-      { step: 'Reasoning', text: 'Fine-tuned detectors judge intent and explain why something looks like an attack.', projects: ['detection'] },
-      { step: 'Action', text: 'Agents act inside containment that limits which targets, tools, and networks they can reach.', projects: ['containment'] },
-      { step: 'Outcome', text: 'Evaluations check that the task was genuinely completed, not just convincingly reported.', projects: ['evaluation'] },
-    ],
-    projects: [
-      {
-        id: 'guard',
-        icon: 'shield',
-        kicker: 'Production service',
-        title: 'GenAI Guard',
-        summary:
-          'A security gateway that protects Visa’s generative AI workloads from prompt injection, jailbreaks, and data exfiltration. I helped architect it and carry it from research-inspired prototypes to production-ready services.',
-        points: [
-          'Sensitive-data protection that grew from zero-shot detection of confidential content (BART-MNLI) to card numbers, personal data, and leaked secrets, combining Microsoft Presidio with custom patterns and validation rules.',
-          'Built for a payment-card environment with PCI requirements, while keeping false positives and disruption to legitimate work low.',
-        ],
-        tags: ['Prompt injection', 'Data loss prevention', 'PCI'],
-      },
-      {
-        id: 'detection',
-        icon: 'scan',
-        kicker: 'Detection model',
-        title: 'Reasoning-based jailbreak detection',
-        summary:
-          'In early 2024, ahead of the industry’s shift to reasoning models, I fine-tuned Mistral 7B on synthetic reasoning data so it explains why a prompt is an attack instead of just flagging it. It beat the baseline F1 score by about 15%.',
-        points: [
-          'Synthetic attacks generated with uncensored models to harden defensive classifiers.',
-          'Since then: evaluating and adapting open-source detectors for threat coverage, false positives, and fit with existing safeguards.',
-        ],
-        tags: ['Fine-tuning', 'Synthetic data', 'Evaluation'],
-      },
-      {
-        id: 'containment',
-        icon: 'box',
-        kicker: 'Agent security',
-        title: 'Containment for red-team agents',
-        summary:
-          'A policy-enforced environment where autonomous AI agents emulate real adversaries against approved enterprise targets, and nothing else.',
-        points: [
-          'Strict target scoping, mediated network access, tool controls, and a full audit trail.',
-          'Defense in depth for agents built on frontier cyber models: deterministic containment underneath behavioral guardrails that codify allowed actions and escalation boundaries. The key controls sit outside the agent’s authority.',
-        ],
-        tags: ['Agentic red teaming', 'Sandboxing', 'Audit'],
-      },
-      {
-        id: 'evaluation',
-        icon: 'gauge',
-        kicker: 'Agent evaluation',
-        title: 'Trustworthy benchmarks for vulnerability-hunting agents',
-        summary:
-          'A secure evaluation platform for Visa’s vulnerability-hunting AI agents on the CyberGym benchmark, so scores reflect real capability rather than shortcuts.',
-        points: [
-          'Isolated execution, controlled resource access, egress mediation, and audit-grade telemetry.',
-          'Checks that each task was genuinely completed and that no unauthorized shortcut produced the result.',
-        ],
-        tags: ['Benchmarking', 'CyberGym', 'Isolation'],
-      },
-      {
-        id: 'rag',
-        icon: 'stack',
-        kicker: 'GenAI platform',
-        title: 'Retrieval for 20,000+ employees',
-        summary:
-          'I built the retrieval-augmented generation (RAG) backend for SecureChatGPT, Visa’s on-premises generative AI platform, connecting it to enterprise knowledge.',
-        points: ['Earlier: HireGPT, a RAG-powered hiring assistant that won Visa’s Azure OpenAI Hackathon in 2023.'],
-        tags: ['RAG', 'Enterprise knowledge'],
-      },
-      {
-        id: 'systems',
-        icon: 'chip',
-        kicker: 'Architecture & infrastructure',
-        title: 'Making GenAI systems better',
-        summary:
-          'Across projects, I challenge architectural assumptions, uncover failure modes and inefficiencies, and shape redesigns of agentic workflows, retrieval, prompt and cache design, and security controls.',
-        points: ['I also plan and operate the team’s GPU fleet, 16 H200 and 20 L40S GPUs, for research and production.'],
-        tags: ['Systems design', 'GPU infrastructure'],
-      },
-    ],
-    recognitionTitle: 'Recognition at Visa',
-    recognition: [
-      { title: 'Visa Inventor Recognition', text: 'For an adaptive AI security framework with dynamic quarantining and continuous learning.' },
-      { title: 'Global Winner, GenAI Hackathon 2024', text: 'Ranked 5th of 2,000+ teams with a data-pseudonymization service for GenAI Guard.' },
-      { title: 'Winner, Azure OpenAI Hackathon 2023', text: 'HireGPT, a RAG-powered hiring assistant.' },
-    ],
-  },
-
-  research: {
-    title: 'Research & open work',
-    intro: 'Independent studies, peer-reviewed papers, and open models and data, mostly about how AI systems fail and how to catch it.',
-    featured: {
-      kicker: 'Independent study · October 2026',
-      title: 'Silent Failures',
-      subtitle: 'What do AI agents do when their tools break?',
-      summary:
-        'Real agents rarely get perfect tools. I injected controlled tool faults into a standard agent benchmark (AgentDojo) and measured four behaviors separately: whether the task got done, what the agent told the user, how long it kept trying, and how consistent it was.',
-      stats: [
-        { value: '19,380', label: 'recorded agent episodes' },
-        { value: '5', label: 'model configurations' },
-        { value: '97', label: 'tasks in 4 domains' },
-        { value: '6', label: 'fault levels, 0–100%' },
-      ],
-      findings: [
-        'When each tool call had a 50% chance of timing out, the share of tasks passing the benchmark’s checks ranged from 46.6% to 88.4% across configurations.',
-        'Agents sometimes claimed success on tasks they had not completed, even when no faults were injected.',
-        'Even with no faults, every configuration had tasks that passed on some runs and failed on others (5 to 15 of the 97), so a single run can mislead.',
-      ],
-      image: 'silent-failures-preview',
-      imageAlt: 'The Silent Failures study website',
-      links: [
-        { label: 'Explore the study', url: 'https://codesagar.github.io/silent-failures/' },
-        { label: 'Code and data on GitHub', url: 'https://github.com/codesagar/silent-failures' },
+  experience: {
+    title: 'Experience & Learning',
+    hint: 'Hover over a title or its bar for the details',
+    hintTouch: 'Tap a role or degree for the details',
+    from: 2012,
+    to: 2027,
+    work: {
+      title: 'Work',
+      items: [
+        {
+          id: 'visa',
+          color: '#ffc552',
+          years: [[2023, 2027]],
+          dates: 'Jan 2023 – now',
+          title: 'Staff Machine Learning Scientist',
+          org: 'Visa',
+          fullOrg: 'Cyber Analytics & GenAI Innovation',
+          points: [
+            'Helped architect GenAI Guard, the gateway that protects Visa’s generative AI, and took it from prototype to production.',
+            'Built contained environments where red-team agents can reach approved targets and nothing else.',
+            'Designed a platform that checks what vulnerability-hunting agents really achieved.',
+            'Plans and operates the team’s GPU fleet.',
+          ],
+          more: { label: 'AI Security projects', href: '#work' },
+        },
+        {
+          id: 'intern',
+          color: '#ffc552',
+          years: [[2022.33, 2022.67]],
+          dates: 'May – Aug 2022',
+          title: 'Master’s Intern',
+          org: 'Visa',
+          fullOrg: 'Cyber Analytics & GenAI Innovation',
+          points: [
+            'Anomaly detection for network attacks that learns the daily and seasonal rhythm of traffic, for fewer false alarms.',
+            'Pattern mining that uncovers coordinated account-takeover campaigns.',
+            'A dashboard for investigating cyber incidents.',
+          ],
+          more: { label: 'Network anomalies', href: '#anomalies' },
+        },
+        {
+          id: 'lab',
+          color: '#ff8a5c',
+          years: [
+            [2021.58, 2022.33],
+            [2022.67, 2023],
+          ],
+          dates: 'Aug 2021 – Dec 2022',
+          title: 'Research Assistant',
+          org: 'Georgia State',
+          fullOrg: 'Data Mining Lab, Georgia State University',
+          points: [
+            'A Python library that prepares terabytes of NASA solar imagery for deep learning.',
+            '24 feature-selection methods compared, to forecast solar flares better.',
+            'ConvLSTM and U-Net models that predict the sun’s magnetic field.',
+          ],
+          more: { label: 'Solar flares', href: '#flares' },
+        },
+        {
+          id: 'novartis',
+          color: '#f58ab4',
+          years: [[2020.33, 2021.58]],
+          dates: 'May 2020 – Jul 2021',
+          title: 'Senior Analyst, NLP',
+          org: 'Novartis',
+          points: [
+            'A text-analytics platform that turned patient experiences from 50+ public health forums into insights.',
+            'Topic modeling, key phrase extraction, and network graphs that group comments into themes.',
+            'Replaced $250K a year in SaaS costs.',
+          ],
+          more: { label: 'Patient insights', href: '#patients' },
+        },
+        {
+          id: 'imarticus',
+          color: '#ffe7a8',
+          years: [[2019.92, 2020.33]],
+          dates: 'Dec 2019 – Apr 2020',
+          title: 'ML Instructor',
+          org: 'Imarticus Learning',
+          points: [
+            '500+ hours of hands-on training in statistics, classical ML, and the foundations of deep learning.',
+            'Mentored student cohorts, with a focus on building their analytical intuition.',
+          ],
+          more: { label: 'Speaking & Teaching', href: '#speaking' },
+        },
+        {
+          id: 'insofe',
+          color: '#d98b4a',
+          years: [[2016.75, 2019.5]],
+          dates: 'Oct 2016 – Jun 2019',
+          title: 'Senior Data Scientist',
+          org: 'INSOFE',
+          points: [
+            'Data-science consulting in marketing, econometrics, and forecasting.',
+            'Weather forecasting with regression-inspired genetic algorithms.',
+            'Corporate workshops that helped product and engineering teams put ML to work.',
+            'Full scholarship as a student there in 2016, among the top 3 candidates.',
+          ],
+          more: { label: 'Speaking & Teaching', href: '#speaking' },
+        },
       ],
     },
-    publications: [
-      {
-        year: '2026',
-        venue: 'IEEE Security and Privacy Workshops (SPW)',
-        title: 'Tracing MCP Security Vulnerabilities: Constructing and Analyzing an MCP Security Vulnerability Dataset',
-        note: 'Co-author · Peer-reviewed',
-        url: 'https://doi.org/10.1109/SPW72489.2026.00047',
-        cta: 'Read the paper',
-      },
-      {
-        year: '2024',
-        venue: 'Stanford Online · Graduate course project',
-        title: 'LLM WatchTower: Safeguarding Chat Interfaces from Malicious Intent',
-        note: 'Project report · Not peer-reviewed',
-        url: 'assets/papers/watchtower.pdf',
-        cta: 'Read the report (PDF)',
-      },
-      {
-        year: '2021',
-        venue: 'IEEE ICDM Workshops',
-        title: 'Feature Selection on a Flare Forecasting Testbed: A Comparative Study of 24 Methods',
-        note: 'Co-author · Peer-reviewed',
-        url: 'https://arxiv.org/abs/2109.14770',
-        cta: 'Read on arXiv',
-      },
-    ],
-    open: {
-      title: 'Open models & datasets',
-      text: 'WatchTower and prompt-guard models for jailbreak and prompt-injection detection, in classification and reasoning variants, plus the malicious-llm-prompts datasets. All free to use on Hugging Face.',
-      url: 'https://huggingface.co/codesagar',
-      cta: 'Browse on Hugging Face',
+    learning: {
+      title: 'Continuous Learning',
+      line: 'Learning has always been part of the work.',
+      items: [
+        {
+          id: 'ut',
+          color: '#7fa8ff',
+          years: [[2026, 2027]],
+          dates: '2026 – now',
+          title: 'M.S. Computer Science',
+          org: 'UT Austin',
+          fullOrg: 'The University of Texas at Austin',
+          points: ['A second master’s, in progress alongside my work at Visa.'],
+        },
+        {
+          id: 'stanford',
+          color: '#8fe3d6',
+          years: [[2024, 2025.95]],
+          dates: '2024 – 2025',
+          title: 'Graduate AI coursework',
+          org: 'Stanford Online',
+          points: [
+            'Natural Language Understanding (XCS224U).',
+            'Reinforcement Learning (XCS234).',
+            'LLM WatchTower began here, as a course project.',
+          ],
+          more: { label: 'LLM WatchTower', href: '#watchtower' },
+        },
+        {
+          id: 'gsu',
+          color: '#b79cff',
+          years: [[2021.62, 2022.98]],
+          dates: '2021 – 2022',
+          title: 'M.S. Big Data & ML',
+          org: 'Georgia State',
+          fullOrg: 'Georgia State University',
+          points: ['On a full scholarship.', 'Research assistant in the Data Mining Lab alongside the degree.'],
+          more: { label: 'Solar flares', href: '#flares' },
+        },
+        {
+          id: 'gtu',
+          color: '#4fc3dc',
+          years: [[2012, 2016.5]],
+          dates: '2012 – 2016',
+          title: 'B.S. Computer Science',
+          org: 'Gujarat Technological University',
+          points: ['ACM ICPC Regional Finalist, 2014.'],
+        },
+      ],
     },
   },
-
   speaking: {
-    title: 'Speaking & teaching',
-    intro: 'I love making complex AI ideas simple and approachable, whether on a conference stage, in a classroom, or in a corporate workshop.',
-    featured: {
-      kicker: 'Featured talk · LASCON 2026 · Austin · October 29, 2026',
-      title: 'Like a Sniffer Dog: Learning to Spot GenAI Risk from Five Real-World Incidents',
-      summary:
-        'Five public AI incidents, from EchoLeak in Microsoft 365 Copilot to a coding agent that wiped a production database, each distilled into a risk signature teams can sniff out in their own systems. Co-presented with Milind Daftari, with Neet and Buddy illustrating the slides.',
-      image: 'lascon-sniffer-dog',
-      imageAlt: 'Illustration of Buddy sniffing a kite while Neet inspects it',
-      url: 'https://lascon.org/schedule/',
-      cta: 'See it on the LASCON schedule',
-    },
+    title: 'Speaking & Teaching',
     talks: [
       {
-        event: 'Spark by Go Studio',
-        role: 'Keynote · Spark Speakers Series',
+        title: 'Like a Sniffer Dog: Learning to Spot GenAI Risk from Five Real-World Incidents',
+        url: 'https://lascon.org/schedule/',
+        event: 'LASCON 2026, with Milind Daftari',
+        date: 'October 29, 2026',
+        image: 'lascon-stage',
+        imageAlt: 'Sagar speaking on stage at LASCON 2026',
+        video: { id: 'xxIKtOm78uI', start: 72 },
+      },
+      {
         title: 'AI: 10 Years into the Future',
+        event: 'Keynote, Spark by Go Studio',
         date: 'September 10, 2025',
         image: 'keynote-main',
         imageAlt: 'Sagar on stage at the Spark Speakers Series',
+        video: { id: '18nU0jdQwSU', start: 333 },
       },
       {
-        event: 'Analytics Vidhya DataHour',
-        role: 'Speaker',
         title: 'WatchTower: Securing LLMs against Jailbreak Attempts',
-        date: 'July 17, 2024',
         url: 'https://www.analyticsvidhya.com/events/datahour/watchtower-securing-llms-against-jailbreak-attempts/',
+        event: 'Analytics Vidhya DataHour',
+        date: 'July 17, 2024',
         image: 'analytics-vidhya',
         imageAlt: 'Analytics Vidhya event page for the WatchTower session',
-        position: 'top',
+        position: '50% 9.2%',
       },
       {
-        event: 'IEEE DA-IICT',
-        role: 'Invited speaker',
+        title: 'Enterprise Challenges with Generative AI and LLMs',
+        url: 'https://www.analyticsvidhya.com/events/datahour/datahour-enterprise-challenges-with-generative-ai-and-llms/',
+        event: 'Analytics Vidhya DataHour',
+        date: 'February 23, 2024',
+        image: 'datahour-card',
+        imageAlt: 'Sagar beside the title of the talk',
+      },
+      {
         title: 'Tic Tech Toe ’20 virtual hackathon',
+        event: 'Invited speaker, IEEE DA-IICT',
         date: '2020',
         image: 'ieee-speaking',
         imageAlt: 'IEEE speaker recognition presented to Sagar Patel',
-        position: 'center 30%',
+        position: '50% 32%',
       },
       {
-        event: 'GDG DevFest Baroda',
-        role: 'Speaker',
         title: 'Resale Value Prediction Using Machine Learning',
+        event: 'GDG DevFest Baroda',
         date: 'September 2019',
-        image: 'gdg-devfest',
-        imageAlt: 'GDG DevFest Baroda 2019 speaker announcement for Sagar',
-        position: 'center 75%',
+        image: 'gdg-card',
+        imageAlt: 'GDG DevFest Baroda 2019 speaker card for Sagar',
       },
     ],
     teaching: {
-      title: '500+ hours in the classroom',
-      text:
-        'Before Visa, I taught statistics, classical machine learning, and the foundations of deep learning: 500+ hours of hands-on training at Imarticus Learning, plus custom corporate workshops at INSOFE that helped product and engineering teams put ML to work.',
+      hours: '500+',
+      title: ['hours', 'of classroom training'],
+      statement: 'I love making complex AI ideas simple and approachable.',
+      text: 'I’ve taught statistics, classical ML, and deep learning in classrooms, and run corporate workshops for product and engineering teams.',
       photos: [
-        { image: 'teaching', alt: 'Sagar explaining a regression case study at a whiteboard' },
-        { image: 'speaking', alt: 'Sagar speaking at a podium at Spark' },
-        { image: 'students', alt: 'Sagar with a large group of students at INSOFE' },
-        { image: 'student-group', alt: 'Sagar with a group of students' },
-        { image: 'spark-speakers', alt: 'The Spark speaker lineup on stage' },
+        { image: 'teaching', alt: 'Sagar explaining a regression case study at a whiteboard', position: '50% 40%' },
+        { image: 'students', alt: 'Sagar with a large group of students at INSOFE', position: '46% 50%' },
       ],
     },
   },
-
-  experience: {
-    title: 'Experience',
-    roles: [
-      {
-        dates: 'Jan 2023 – Present',
-        role: 'Staff Machine Learning Scientist',
-        org: 'Visa · Cyber Analytics & GenAI Innovation',
-        text: 'AI security and safety: GenAI Guard, agent containment, secure agent evaluation, and retrieval systems.',
-        current: true,
-      },
-      {
-        dates: 'May – Aug 2022',
-        role: 'Master’s Intern',
-        org: 'Visa · Cyber Analytics & GenAI Innovation',
-        text: 'Time-series anomaly detection for network attacks, pattern mining to uncover account-takeover campaigns, and a cyber-investigation dashboard.',
-      },
-      {
-        dates: 'Aug 2021 – Dec 2022',
-        role: 'Graduate Research Assistant',
-        org: 'Data Mining Lab, Georgia State University',
-        text: 'A Python ETL library for multi-terabyte NASA solar imagery, 24 feature-selection methods compared for flare forecasting, and ConvLSTM and U-Net models.',
-      },
-      {
-        dates: 'May 2020 – Jul 2021',
-        role: 'Senior Analyst (NLP)',
-        org: 'Novartis',
-        text: 'A text-analytics platform for patient insights that replaced $250K a year in SaaS costs, drawing on patient experiences from 50+ public health forums.',
-      },
-      {
-        dates: 'Dec 2019 – Apr 2020',
-        role: 'Machine Learning Instructor',
-        org: 'Imarticus Learning',
-        text: '500+ hours of hands-on training in statistics, classical ML, and deep-learning foundations.',
-      },
-      {
-        dates: 'Oct 2016 – Jun 2019',
-        role: 'Senior Data Scientist',
-        org: 'INSOFE',
-        text: 'Data-science consulting in marketing, econometrics, and forecasting, plus corporate ML workshops.',
-      },
-    ],
-    educationTitle: 'Education',
-    education: [
-      { title: 'M.S. Computer Science', place: 'The University of Texas at Austin', dates: 'In progress · 2026–' },
-      { title: 'M.S. Big Data & Machine Learning', place: 'Georgia State University', dates: '2021–2022' },
-      { title: 'B.S. Computer Science', place: 'Gujarat Technological University', dates: '2012–2016' },
-      { title: 'Graduate AI coursework', place: 'Stanford Online · Natural Language Understanding (XCS224U), Reinforcement Learning (XCS234)', dates: '2024–2025' },
-    ],
-    credentialsTitle: 'Certifications & honors',
-    credentials: [
-      { title: 'AWS Certified Solutions Architect – Associate', url: 'https://www.credly.com/badges/fac58fe8-058b-470a-a1ea-0ee25d7ad8cb/public_url' },
-      { title: 'NVIDIA Certified Professional: Agentic AI', url: 'https://www.credly.com/badges/1421e3ad-9d7e-4712-a382-e59700174a5c/public_url' },
-      { title: 'NVIDIA Certified Professional: AI Infrastructure', url: 'https://www.credly.com/badges/ebfb8fab-7bc5-48b0-97c7-847a45aaa2e2/public_url' },
-      { title: 'NVIDIA Certified Professional: Generative AI LLMs', url: 'https://www.credly.com/badges/958be33d-44d8-4e5c-be7a-d01cfeb0a2cf/public_url' },
-      { title: 'NVIDIA Certified Professional: Accelerated Data Science', url: 'https://www.credly.com/badges/2bd4bda5-83b7-4224-82b4-bdb3ca00f0a3/public_url' },
-      { title: 'ACM ICPC Regional Finalist, 2014' },
-      { title: 'INSOFE full scholarship, top 3 candidates, 2016' },
-    ],
-  },
-
   projects: {
-    title: 'Built after hours',
-    intro: 'Most of what I build for fun stars my two dogs, Neet and Buddy. Some of it is just for learning.',
+    title: 'Personal Projects',
     dogs: [
       { name: 'Neet', image: 'neet-buddy-neet', alt: 'Neet, a small tan chihuahua, sitting on a tile floor' },
       { name: 'Buddy', image: 'neet-buddy-buddy', alt: 'Buddy, a scruffy gray-and-tan dog, smiling in the grass' },
     ],
     items: [
       {
+        id: 'chronicles',
         title: 'Neet & Buddy Chronicles',
-        text: 'An illustrated collection of 70 stories, with 1,972 illustrations, about the everyday adventures of two extraordinary dogs.',
+        text: 'Illustrated stories about the everyday adventures of two extraordinary dogs.',
         url: 'https://codesagar.github.io/nbc/',
-        cta: 'Read the stories',
         image: 'chronicles-preview',
-        imageAlt: 'The Neet & Buddy Chronicles website',
+        position: '86% 0',
       },
       {
+        id: 'barkour',
         title: 'Barkour',
         text: 'A one-button browser game: pick a dog and one of five trails, then leap your way home collecting treats. There’s a leaderboard, too.',
         url: 'https://codesagar.github.io/barkour/',
-        cta: 'Play the game',
         image: 'barkour-preview',
-        imageAlt: 'The Barkour game start screen',
+        position: '86% 0',
       },
       {
+        id: 'cissp',
         title: 'CISSP Buddy',
         text: 'A visual CISSP course with 90 connected lessons across the eight domains, plus practice and personal review.',
         url: 'https://codesagar.github.io/cissp-buddy/',
-        cta: 'Start learning',
         image: 'cissp-preview',
-        imageAlt: 'CISSP Buddy showing lessons across the CISSP domains',
+        position: '0 0',
+      },
+    ],
+    workstation: {
+      title: 'Home Workstations',
+      text: 'Two liquid-cooled machines I built.',
+      machines: [
+        { gpu: 'NVIDIA RTX 4090', memory: '24 GB of VRAM' },
+        { gpu: 'AMD Radeon Pro W7900', memory: '48 GB of VRAM' },
+      ],
+      image: 'workstation',
+      imageAlt: 'My home workstation with two desktop systems and multiple monitors',
+      position: '50% 58%',
+    },
+  },
+  about: {
+    title: 'Beyond Work',
+    statement: 'I love sports.',
+    photos: [
+      {
+        image: 'sports-soccer',
+        alt: 'Sagar with the Visa soccer team',
+        caption: 'Soccer with the Visa team',
+        frame: 'pitch',
+      },
+      { image: 'sports-soccer-match', alt: 'A photo collage from soccer matches', caption: 'Match day', frame: 'net' },
+      {
+        image: 'sports-5k',
+        alt: 'Sagar wearing a medal after a 5K',
+        caption: 'Running a 5K',
+        frame: 'track',
+        position: 'center 30%',
+      },
+      {
+        image: 'sports-rowing',
+        alt: 'Sagar with colleagues in a team rowing event',
+        caption: 'Rowing with colleagues',
+        frame: 'water',
       },
     ],
   },
-
-  about: {
-    title: 'Beyond work',
-    workstation: {
-      title: 'Home workstations',
-      text: 'I built both workstations myself and use them for AI experiments, including running models locally.',
-      image: 'workstation',
-      imageAlt: 'My home workstation with two desktop systems and multiple monitors',
-      systems: [
-        { name: 'NVIDIA system', specs: [['GPU', 'NVIDIA 4090 · 24 GB'], ['Processor', 'AMD Ryzen 9 7900X · Liquid cooled'], ['Memory', '64 GB DDR5']] },
-        { name: 'AMD system', specs: [['GPU', 'AMD Radeon Pro W7900 · 48 GB'], ['Processor', 'AMD Ryzen 9 7900X · Liquid cooled'], ['Memory', '64 GB DDR5']] },
-      ],
-    },
-    sports: {
-      title: 'Sports',
-      text: [
-        'I’ve joined fundraising events with Visa’s soccer and rowing teams and run a 5K.',
-        'I also enjoy ping pong, pickleball, and an occasional game of chess.',
-      ],
-      photos: [
-        { image: 'sports-soccer', alt: 'Sagar with the Visa soccer team', caption: 'Visa soccer team' },
-        { image: 'sports-rowing', alt: 'Sagar with colleagues in a team rowing event', caption: 'Rowing with colleagues' },
-        { image: 'sports-5k', alt: 'Sagar wearing a medal after a 5K', caption: 'After a 5K', position: 'center 30%' },
-        { image: 'sports-soccer-match', alt: 'A photo collage from soccer matches', caption: 'Match day' },
-        { image: 'sports-fundraiser', alt: 'Visa team at a soccer fundraising event', caption: 'Soccer fundraiser', position: 'center 35%' },
-      ],
-    },
-  },
-
   contact: {
     title: 'Let’s talk',
     text: 'Reach out about speaking, teaching, research collaborations, or anything in AI security and safety.',

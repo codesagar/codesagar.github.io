@@ -1,6 +1,6 @@
 {
   "name": "sagar-patel-website",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "description": "Sagar Patel personal website. Static GitHub Pages deployment.",
