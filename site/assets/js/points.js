@@ -141,9 +141,10 @@ export const start = () => {
       PLACES.slice(1).forEach(([k], i) => {
         const a = links.find(q => q.dataset.k === k),
           s = r.spots[i + 1];
-        a.style.left = s.x - ox + 'px';
-        a.style.top = s.y - oy - s.r + 'px';
-        a.style.paddingTop = s.r * 2 + 5 + 'px';
+        // Variables, not left and top: only the wide layout reads them, so a window that shrinks to phone size is left alone
+        a.style.setProperty('--x', s.x - ox + 'px');
+        a.style.setProperty('--y', s.y - oy - s.r + 'px');
+        a.style.setProperty('--r', s.r * 2 + 5 + 'px');
       });
     d.kick();
   };
@@ -196,7 +197,8 @@ export const start = () => {
 
   let lw = innerWidth,
     lh = innerHeight,
-    z = 0;
+    z = 0,
+    y = 0;
 
   addEventListener('resize', () => {
     if (innerWidth > 900 && (innerWidth !== lw || Math.abs(innerHeight - lh) > 60)) {
@@ -211,8 +213,8 @@ export const start = () => {
   });
 
   new ResizeObserver(() => {
-    clearTimeout(z);
-    z = setTimeout(() => cur && innerWidth > 900 && shown(cur) && go(cur, 1), 80);
+    clearTimeout(y);
+    y = setTimeout(() => cur && innerWidth > 900 && shown(cur) && go(cur, 1), 80);
   }).observe(document.body);
 
   Promise.all([

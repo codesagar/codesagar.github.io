@@ -27,6 +27,19 @@ export default {
     { label: 'Beyond Work', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
+  // The stops on a phone, in order: its top bar names the one in view, and its menu lists them all.
+  // Sections that don't fit on one phone screen are split into two.
+  phone: [
+    { id: 'home', label: 'Home' },
+    { id: 'professional', label: 'Professional Projects' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'learning', label: 'Continuous Learning' },
+    { id: 'speaking', label: 'Speaking' },
+    { id: 'teaching', label: 'Teaching' },
+    { id: 'projects', label: 'Personal Projects' },
+    { id: 'about', label: 'Beyond Work' },
+    { id: 'contact', label: 'Contact' },
+  ],
   map: [
     { id: 'work', label: 'AI Security' },
     { id: 'research', label: 'Applied AI\u00a0&\u00a0ML' },
@@ -361,7 +374,7 @@ export default {
     },
     learning: {
       title: 'Continuous Learning',
-      line: 'Learning has always been part of the work.',
+      line: 'I’ve always believed in the power of continuous learning.',
       items: [
         {
           id: 'ut',
@@ -465,7 +478,7 @@ export default {
     ],
     teaching: {
       hours: '500+',
-      title: ['hours', 'of classroom training'],
+      title: ['hours', 'of classroom training delivered'],
       statement: 'I love making complex AI ideas simple and approachable.',
       text: 'I’ve taught statistics, classical ML, and deep learning in classrooms, and run corporate workshops for product and engineering teams.',
       photos: [
@@ -493,6 +506,7 @@ export default {
         id: 'barkour',
         title: 'Barkour',
         text: 'A one-button browser game: pick a dog and one of five trails, then leap your way home collecting treats. There’s a leaderboard, too.',
+        short: 'A one-button browser game: pick a dog and a trail, then leap your way home.', // for phones
         url: 'https://codesagar.github.io/barkour/',
         image: 'barkour-preview',
         position: '86% 0',
@@ -501,6 +515,7 @@ export default {
         id: 'cissp',
         title: 'CISSP Buddy',
         text: 'A visual CISSP course with 90 connected lessons across the eight domains, plus practice and personal review.',
+        short: 'A visual CISSP course: 90 connected lessons across the eight domains.',
         url: 'https://codesagar.github.io/cissp-buddy/',
         image: 'cissp-preview',
         position: '0 0',

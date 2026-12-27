@@ -1,5 +1,14 @@
 // Behavior for the whole page. Without it, everything is still on the page and every link works.
 
+// On a phone, a row that opens stays under the finger, and the page never slips back to the screen before it.
+const keep = (row, change) => {
+  const y = row.getBoundingClientRect().top;
+  change();
+  const by = row.getBoundingClientRect().top - y,
+    view = scrollY + row.closest('.view,.era,section').getBoundingClientRect().top;
+  if (Math.abs(by) > 1) scrollTo({ top: Math.max(view, scrollY + by), behavior: 'instant' });
+};
+
 // Deep dives: one project at a time, in place. Every project keeps its own address, and without this script they are simply all on the page.
 {
   const D = document.getElementById('professional'),
@@ -22,7 +31,8 @@
           ? last[e.id] || e.querySelector('article')
           : null;
   };
-  const pick = a => {
+  // closed: show the group with every project folded up, which is how a phone opens
+  const pick = (a, closed) => {
     const g = a.closest('.grp');
     last[g.id] = a;
     G.forEach(e => e.classList.toggle('on', e === g));
@@ -30,7 +40,7 @@
       e.dataset.g === g.id ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'),
     );
     A.forEach((e, i) => {
-      const on = e === a;
+      const on = e === a && !closed;
       e.classList.toggle('on', on);
       L[i].classList.toggle('on', on);
       L[i].setAttribute('aria-expanded', on);
@@ -60,15 +70,15 @@
         k.setAttribute('aria-expanded', false);
         return;
       }
-      const y = k.getBoundingClientRect().top;
-      pick(a);
+      if (wide()) pick(a);
+      else keep(k, () => pick(a, k !== L[i]));
       history.replaceState(null, '', '#' + h);
-      if (!wide()) scrollBy({ top: k.getBoundingClientRect().top - y, behavior: 'instant' });
     } else {
-      pick(a);
+      const group = !wide() && a.id !== h;
+      pick(a, group);
       history.pushState(null, '', '#' + h);
       show(a, 0, h);
-      L[i].focus({ preventScroll: true });
+      if (!group) L[i].focus({ preventScroll: true });
     }
   });
   addEventListener('popstate', () => {
@@ -79,7 +89,10 @@
     }
   });
   const a0 = find(location.hash.slice(1));
-  pick(a0 || A[0]);
+  pick(a0 || A[0], !wide() && a0?.id !== location.hash.slice(1));
+  matchMedia('(min-width:901px)').addEventListener('change', () => {
+    if (wide() && !A.some(a => a.classList.contains('on'))) pick(Object.values(last).at(-1));
+  });
   if (a0) {
     const go = () => show(a0, 'instant', location.hash.slice(1));
     requestAnimationFrame(go);
@@ -275,7 +288,7 @@
         return;
       }
       if (!wide()) {
-        st(l, !l.classList.contains('on'));
+        keep(b, () => st(l, !l.classList.contains('on')));
         return;
       }
       if (touch && on === l) {
@@ -299,14 +312,25 @@
   });
 }
 
-// Only the wheel and the scrolling keys do this: links, find in page, the scroll bar and touch are left alone, and so is anyone who asked for less motion.
+// Only the wheel and the scrolling keys do this: links, find in page and the scroll bar are left alone, and so is anyone who asked for less motion.
+// A finger on a phone gets the browser's own settling, from the style sheet.
 {
-  const VS = [...document.querySelectorAll('main>section')],
+  const SECTIONS = [...document.querySelectorAll('main>section')],
+    // On a phone, Experience & Learning and Speaking & Teaching are two views each
+    PHONE = SECTIONS.flatMap(s => {
+      const parts = [...s.querySelectorAll('.era,.talks,.cls')];
+      return parts.length ? parts : [s];
+    }),
+    views = () => (innerWidth > 900 ? SECTIONS : PHONE),
     off = matchMedia('(prefers-reduced-motion: reduce)'),
-    yes = () => innerWidth > 900 && !off.matches && !document.querySelector('dialog[open]'),
+    mouse = matchMedia('(pointer: fine)'),
+    yes = () =>
+      (innerWidth > 900 || (mouse.matches && innerHeight >= 540)) &&
+      !off.matches &&
+      !document.querySelector('dialog[open],[popover]:popover-open'),
     near = () => Math.min(170, innerHeight * 0.17),
     stops = () =>
-      VS.map(s => {
+      views().map(s => {
         const r = s.getBoundingClientRect(),
           a = Math.round(r.top + scrollY);
         return [a, Math.max(a, Math.round(a + r.height - innerHeight))];
@@ -469,7 +493,7 @@
   );
   addEventListener('focusin', e => {
     if (!yes() || performance.now() - tab > 200) return;
-    const i = VS.findIndex(s => s.contains(e.target));
+    const i = views().findIndex(s => s.contains(e.target));
     if (i < 0) return;
     requestAnimationFrame(() => {
       const [a, b] = stops()[i],
@@ -512,7 +536,7 @@
     const line = () => {
       if (moved || to !== null) return;
       if (innerWidth > 900) {
-        const k = VS.findIndex(e => e === E || e.contains(E) || E.contains(e));
+        const k = views().findIndex(e => e === E || e.contains(E) || E.contains(e));
         if (k >= 0) place(stops()[k][0]);
       } else if (!E.closest('#professional-tp')) E.scrollIntoView({ behavior: 'instant' });
     };
