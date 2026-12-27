@@ -2470,6 +2470,51 @@ h1 {
   }
 }
 
+/* A browser that can't draw the points gets the photo, with the six links under it */
+@media (min-width: 901px) {
+  .plain {
+    --ph: min(48vh, 25vw, 440px);
+    --lh: 156px;
+  }
+  .plain .hero.hero > .slot {
+    height: calc(var(--ph) + 40px + var(--lh));
+    align-self: center;
+  }
+  .plain .hero .slot figure {
+    display: block;
+  }
+  .plain .hero .slot img {
+    width: var(--ph);
+    height: var(--ph);
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+  .plain #map {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    grid-area: 1/2;
+    align-self: center;
+    justify-self: center;
+    margin-top: calc(var(--ph) + 40px);
+    height: var(--lh);
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    align-content: space-between;
+    gap: 0 20px;
+  }
+  .plain #map a {
+    position: static;
+    transform: none;
+    text-align: left;
+  }
+  .plain #map b {
+    display: flex;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+}
+
 /* Narrower and shorter laptop windows */
 @media (min-width: 901px) and (max-width: 1320px) {
   .lk:not(.big) a {

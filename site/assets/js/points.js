@@ -14,7 +14,15 @@ export const start = () => {
     wrap = document.querySelector('main'),
     d = Dots(document.getElementById('gl'), N);
 
-  if (!d) return;
+  // Without WebGL, the home view shows the photo and the six links in place of the drawing
+  const plain = () => {
+    root.classList.remove('drawn');
+    root.classList.add('plain');
+    const f = document.querySelector('.hero figure').cloneNode(true);
+    f.querySelector('source').sizes = '440px';
+    document.querySelector('.hero>.slot').prepend(f);
+  };
+  if (!d) return plain();
 
   root.classList.add('drawn');
 
@@ -245,5 +253,5 @@ export const start = () => {
         { passive: true },
       );
     })
-    .catch(() => root.classList.remove('drawn')); // without its data, the page falls back to its plain layout
+    .catch(plain);
 };
