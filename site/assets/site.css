@@ -1730,7 +1730,9 @@ h1 {
   .cs {
     margin-top: clamp(9px, 2.4vh, 28px);
   }
-  .cs h3 {
+  .cs .ct {
+    font-weight: 500;
+    letter-spacing: -0.012em;
     font-size: clamp(15.5px, 1.15vw, 18px);
     line-height: 1.3;
     color: var(--mut);
@@ -3007,7 +3009,7 @@ h1 {
   .cs {
     margin-top: 10px;
   }
-  .cs h3 {
+  .cs .ct {
     position: absolute;
     width: 1px;
     height: 1px;

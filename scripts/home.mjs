@@ -47,7 +47,7 @@ function certifications({ certifications: { title, items } }, picture) {
       'tabindex="-1"',
     )}</p></div></div></li>`;
   };
-  return `<div class="cs"><h3>${esc(title)}</h3><ul>${items.map(badge).join('')}</ul></div>`;
+  return `<div class="cs"><p class="ct" id="cs-t">${esc(title)}</p><ul aria-labelledby="cs-t">${items.map(badge).join('')}</ul></div>`;
 }
 
 function hero(content, picture) {

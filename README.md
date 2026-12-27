@@ -15,7 +15,7 @@ On a wide window every section is one full view, with drawings made of 30,000 mo
 - `site/assets/js/` holds the scripts, as plain modules:
   - `site.js`: the project switcher, the pop-ups in Experience, the scroll that settles on each view, and the video window
   - `points.js`, `engine.js`, `figures.js`, `backdrop.js`: the drawings and the background, loaded on wide windows only
-  - `phone.js`: the bar at the bottom and the frames around photos, loaded on phones only
+  - `phone.js`: the bar at the top, the portrait in points and the frames around photos, loaded on phones only
   - `shared.js`: section colors and frame shapes used by both
 - `site/assets/points/` holds the data behind three drawings: the portrait, the two dogs, and the 19,380 runs of the Silent Failures study.
 - `site/assets/fonts/` holds subsets of Geist and Fraunces Italic (SIL Open Font License). They cover Latin letters, so a word in another script falls back to the system font.
